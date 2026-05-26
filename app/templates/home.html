@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>TODO APP</title>
+
+    <!-- BOOTSTRAP -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <!-- TITLE -->
+
+        <h1 class="text-center">
+            Todo Application
+        </h1>
+
+        <!-- DATE -->
+
+        <div class="text-center mb-5">
+
+            <h4 class="text-secondary">
+                Date
+            </h4>
+
+            <h5>
+                {% now "F d, Y" %}
+            </h5>
+
+        </div>
+
+        <div class="row">
+
+            <!-- LEFT SIDE -->
+
+            <div class="col-md-7">
+
+                <h2 class="mb-4">
+                    Pending Tasks
+                </h2>
+
+                <!-- SCROLL -->
+
+                <div style="
+                height:350px;
+                overflow-y:auto;
+                overflow-x:hidden;
+                padding-right:10px;
+                ">
+
+                    {% for task in tasks %}
+
+                    <div class="card mb-3 shadow-sm">
+
+                        <div class="card-body d-flex justify-content-between align-items-center">
+
+                            <!-- TASK -->
+
+                            <h5 class="mb-0">
+                                {{ task.task }}
+                            </h5>
+
+                            <!-- BUTTONS -->
+
+                            <div class="d-flex gap-2">
+
+                                <!-- COMPLETE -->
+
+                                <a href="/complete/{{task.id}}/"
+                                    class="btn btn-success btn-sm">
+
+                                    <i class="bi bi-check-circle"></i>
+
+                                    Mark as Done
+
+                                </a>
+
+                                <!-- DELETE -->
+
+                                <a href="/delete/{{task.id}}/"
+                                    class="btn btn-danger btn-sm">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </a>
+
+                                <!-- EDIT -->
+
+                                <a href="/edit/{{task.id}}/"
+                                    class="btn btn-primary btn-sm">
+
+                                    <i class="bi bi-pencil-square"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-md-5">
+
+                <h2 class="mb-4">
+                    Completed Tasks
+                </h2>
+
+                <!-- SCROLL -->
+
+                <div style="
+                height:350px;
+                overflow-y:auto;
+                overflow-x:hidden;
+                padding-right:10px;
+                ">
+
+                    {% for task in completed_tasks %}
+
+                    <div class="card mb-3 shadow-sm">
+
+                        <div class="card-body d-flex justify-content-between align-items-center">
+
+                            <!-- TASK -->
+
+                            <h5 class="mb-0">
+                                {{ task.task }}
+                            </h5>
+
+                            <!-- BUTTONS -->
+
+                            <div class="d-flex gap-2">
+
+                                <!-- UNDO -->
+
+                                <a href="/undo/{{task.id}}/"
+                                    class="btn btn-success btn-sm">
+
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+
+                                    Mark as Undone
+
+                                </a>
+
+                                <!-- DELETE -->
+
+                                <a href="/delete/{{task.id}}/"
+                                    class="btn btn-danger btn-sm">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </a>
+
+                                <!-- EDIT -->
+
+                                <a href="/edit/{{task.id}}/"
+                                    class="btn btn-primary btn-sm">
+
+                                    <i class="bi bi-pencil-square"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD TASK -->
+
+        <div class="row mt-4">
+
+            <div class="col-md-7">
+
+                <form action="/add/" method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="input-group">
+
+                        <input type="text"
+                            name="task"
+                            class="form-control"
+                            placeholder="Add Task">
+
+                        <button type="submit"
+                            class="btn btn-primary">
+
+                            <i class="bi bi-plus-square"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
